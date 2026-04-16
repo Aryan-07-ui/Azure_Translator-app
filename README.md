@@ -122,7 +122,7 @@ Azure Translator API
 
 ## 📸 Screenshots
 
-> Add screenshots here (recommended for GitHub visibility)
+<img width="1918" height="904" alt="image" src="https://github.com/user-attachments/assets/85062f70-5f2a-4a99-9567-2009b9386715" />
 
 ---
 
