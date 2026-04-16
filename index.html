@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flow — Azure Translator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="logo">
+        <span class="logo__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.87 15.07L10.33 12.56L10.36 12.53C12.1 10.59 13.34 8.36 14.07 6H17V4H10V2H8V4H1V6H12.17C11.5 7.92 10.44 9.75 9 11.35C8.07 10.32 7.3 9.19 6.69 8H4.69C5.42 9.63 6.42 11.17 7.67 12.56L2.58 17.58L4 19L9 14L12.11 17.11L12.87 15.07ZM18.5 10H16.5L12 22H14L15.12 19H19.87L21 22H23L18.5 10ZM15.88 17L17.5 12.67L19.12 17H15.88Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="logo__name">LinguaFlow</span>
+        <span class="logo__badge">BETA</span>
+      </div>
+      <div class="header__meta">
+        <span class="status-dot"></span>
+        <span class="status-label">Azure Cognitive Services</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- Hero tagline -->
+    <div class="hero">
+      <h1 class="hero__title">Translate Anything,<br /><em>Instantly.</em></h1>
+      <p class="hero__sub">Powered by Microsoft Azure Translator v3.0</p>
+    </div>
+
+    <!-- Dashboard grid -->
+    <div class="dashboard">
+
+      <!-- LEFT: Credentials + Input -->
+      <div class="col col--left">
+
+        <!-- Credentials card -->
+        <div class="card card--credentials" id="credentialsCard">
+          <div class="card__header">
+            <span class="card__icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 8H17V6C17 3.24 14.76 1 12 1C9.24 1 7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM12 17C10.9 17 10 16.1 10 15C10 13.9 10.9 13 12 13C13.1 13 14 13.9 14 15C14 16.1 13.1 17 12 17ZM15.1 8H8.9V6C8.9 4.29 10.29 2.9 12 2.9C13.71 2.9 15.1 4.29 15.1 6V8Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <h2 class="card__title">API Credentials</h2>
+            <button type="button" class="toggle-btn" id="toggleCreds" aria-label="Toggle credentials">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <div class="card__body" id="credsBody">
+            <div class="field">
+              <label class="field__label" for="apiKey">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12.65 10C11.83 7.67 9.61 6 7 6C3.69 6 1 8.69 1 12C1 15.31 3.69 18 7 18C9.61 18 11.83 16.33 12.65 14H17V18H21V14H23V10H12.65ZM7 14C5.9 14 5 13.1 5 12C5 10.9 5.9 10 7 10C8.1 10 9 10.9 9 12C9 13.1 8.1 14 7 14Z" fill="currentColor"/></svg>
+                API Key
+              </label>
+              <div class="field__input-wrap">
+                <input type="password" id="apiKey" class="field__input" placeholder="Paste your subscription key…" autocomplete="off" />
+                <button type="button" class="field__eye" id="toggleApiKey" aria-label="Show/hide API key" tabindex="-1">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 4.5C7 4.5 2.73 7.61 1 12C2.73 16.39 7 19.5 12 19.5C17 19.5 21.27 16.39 23 12C21.27 7.61 17 4.5 12 4.5ZM12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17ZM12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9Z" fill="currentColor"/></svg>
+                </button>
+              </div>
+              <span class="field__error" id="apiKeyError"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="apiRegion">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="currentColor"/></svg>
+                Region / Location
+              </label>
+              <div class="field__input-wrap">
+                <input type="text" id="apiRegion" class="field__input" placeholder="e.g. eastus, westeurope…" autocomplete="off" />
+              </div>
+              <span class="field__error" id="apiRegionError"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input card -->
+        <div class="card card--input">
+          <div class="card__header">
+            <span class="card__icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 17.25V21H6.75L17.81 9.94L14.06 6.19L3 17.25ZM20.71 7.04C21.1 6.65 21.1 6.02 20.71 5.63L18.37 3.29C17.98 2.9 17.35 2.9 16.96 3.29L15.13 5.12L18.88 8.87L20.71 7.04Z" fill="currentColor"/></svg>
+            </span>
+            <h2 class="card__title">Source Text</h2>
+            <span class="char-counter" id="charCounter">0 / 5000</span>
+          </div>
+          <div class="card__body">
+            <textarea
+              id="sourceText"
+              class="textarea"
+              placeholder="Type or paste the text you want to translate…"
+              maxlength="5000"
+              spellcheck="false"
+              rows="7"
+            ></textarea>
+            <span class="field__error" id="sourceTextError"></span>
+          </div>
+        </div>
+
+        <!-- Language + Translate -->
+        <div class="card card--controls">
+          <div class="card__body card__body--row">
+            <div class="field field--lang">
+              <label class="field__label" for="targetLang">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M11.99 2C6.47 2 2 6.48 2 12C2 17.52 6.47 22 11.99 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 11.99 2ZM18.92 8H15.97C15.65 6.75 15.19 5.55 14.59 4.44C16.43 5.07 17.96 6.35 18.92 8ZM12 4.04C12.83 5.24 13.48 6.57 13.91 8H10.09C10.52 6.57 11.17 5.24 12 4.04ZM4.26 14C4.1 13.36 4 12.69 4 12C4 11.31 4.1 10.64 4.26 10H7.64C7.56 10.66 7.5 11.32 7.5 12C7.5 12.68 7.56 13.34 7.64 14H4.26ZM5.08 16H8.03C8.35 17.25 8.81 18.45 9.41 19.56C7.57 18.93 6.04 17.66 5.08 16ZM8.03 8H5.08C6.04 6.34 7.57 5.07 9.41 4.44C8.81 5.55 8.35 6.75 8.03 8ZM12 19.96C11.17 18.76 10.52 17.43 10.09 16H13.91C13.48 17.43 12.83 18.76 12 19.96ZM14.34 14H9.66C9.57 13.34 9.5 12.68 9.5 12C9.5 11.32 9.57 10.65 9.66 10H14.34C14.43 10.65 14.5 11.32 14.5 12C14.5 12.68 14.43 13.34 14.34 14ZM14.59 19.56C15.19 18.45 15.65 17.25 15.97 16H18.92C17.96 17.65 16.43 18.93 14.59 19.56ZM16.36 14C16.44 13.34 16.5 12.68 16.5 12C16.5 11.32 16.44 10.66 16.36 10H19.74C19.9 10.64 20 11.31 20 12C20 12.69 19.9 13.36 19.74 14H16.36Z" fill="currentColor"/></svg>
+                Target Language
+              </label>
+              <div class="select-wrap">
+                <select id="targetLang" class="select">
+                  <option value="">— Choose language —</option>
+                  <optgroup label="Popular">
+                    <option value="es">🇪🇸 Spanish</option>
+                    <option value="fr">🇫🇷 French</option>
+                    <option value="de">🇩🇪 German</option>
+                    <option value="it">🇮🇹 Italian</option>
+                    <option value="pt">🇧🇷 Portuguese</option>
+                    <option value="nl">🇳🇱 Dutch</option>
+                    <option value="ru">🇷🇺 Russian</option>
+                    <option value="ja">🇯🇵 Japanese</option>
+                    <option value="zh-Hans">🇨🇳 Chinese (Simplified)</option>
+                    <option value="zh-Hant">🇹🇼 Chinese (Traditional)</option>
+                    <option value="ko">🇰🇷 Korean</option>
+                    <option value="ar">🇸🇦 Arabic</option>
+                    <option value="hi">🇮🇳 Hindi</option>
+                    <option value="tr">🇹🇷 Turkish</option>
+                    <option value="pl">🇵🇱 Polish</option>
+                    <option value="sv">🇸🇪 Swedish</option>
+                    <option value="da">🇩🇰 Danish</option>
+                    <option value="fi">🇫🇮 Finnish</option>
+                    <option value="el">🇬🇷 Greek</option>
+                    <option value="he">🇮🇱 Hebrew</option>
+                    <option value="uk">🇺🇦 Ukrainian</option>
+                    <option value="th">🇹🇭 Thai</option>
+                    <option value="vi">🇻🇳 Vietnamese</option>
+                    <option value="id">🇮🇩 Indonesian</option>
+                  </optgroup>
+                </select>
+                <span class="select-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 10L12 15L17 10H7Z" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <span class="field__error" id="targetLangError"></span>
+            </div>
+
+            <button type="button" class="btn-translate" id="translateBtn">
+              <span class="btn-translate__inner">
+                <svg class="btn-translate__icon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12.87 15.07L10.33 12.56L10.36 12.53C12.1 10.59 13.34 8.36 14.07 6H17V4H10V2H8V4H1V6H12.17C11.5 7.92 10.44 9.75 9 11.35C8.07 10.32 7.3 9.19 6.69 8H4.69C5.42 9.63 6.42 11.17 7.67 12.56L2.58 17.58L4 19L9 14L12.11 17.11L12.87 15.07ZM18.5 10H16.5L12 22H14L15.12 19H19.87L21 22H23L18.5 10ZM15.88 17L17.5 12.67L19.12 17H15.88Z" fill="currentColor"/></svg>
+                <span class="btn-translate__label">Translate</span>
+              </span>
+              <span class="btn-translate__spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Output -->
+      <div class="col col--right">
+        <div class="card card--output" id="outputCard">
+          <div class="card__header">
+            <span class="card__icon card__icon--accent">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z" fill="currentColor"/></svg>
+            </span>
+            <h2 class="card__title">Translation</h2>
+            <div class="output-meta" id="outputMeta">
+              <span class="output-lang-badge" id="outputLangBadge"></span>
+            </div>
+            <button type="button" class="copy-btn hidden" id="copyBtn" aria-label="Copy translation">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M16 1H4C2.9 1 2 1.9 2 3V17H4V3H16V1ZM19 5H8C6.9 5 6 5.9 6 7V21C6 22.1 6.9 23 8 23H19C20.1 23 21 22.1 21 21V7C21 5.9 20.1 5 19 5ZM19 21H8V7H19V21Z" fill="currentColor"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="card__body output-body" id="outputBody">
+            <!-- Empty state -->
+            <div class="empty-state" id="emptyState">
+              <div class="empty-state__icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M12.87 15.07L10.33 12.56L10.36 12.53C12.1 10.59 13.34 8.36 14.07 6H17V4H10V2H8V4H1V6H12.17C11.5 7.92 10.44 9.75 9 11.35C8.07 10.32 7.3 9.19 6.69 8H4.69C5.42 9.63 6.42 11.17 7.67 12.56L2.58 17.58L4 19L9 14L12.11 17.11L12.87 15.07ZM18.5 10H16.5L12 22H14L15.12 19H19.87L21 22H23L18.5 10ZM15.88 17L17.5 12.67L19.12 17H15.88Z" fill="currentColor" opacity="0.3"/></svg>
+              </div>
+              <p class="empty-state__text">Your translation will appear here.</p>
+              <p class="empty-state__hint">Fill in your credentials and source text, then hit Translate.</p>
+            </div>
+
+            <!-- Loading state -->
+            <div class="loading-state hidden" id="loadingState">
+              <div class="loading-orbs">
+                <span></span><span></span><span></span>
+              </div>
+              <p class="loading-state__text">Translating…</p>
+            </div>
+
+            <!-- Error state -->
+            <div class="error-state hidden" id="errorState">
+              <div class="error-state__icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor"/></svg>
+              </div>
+              <p class="error-state__message" id="errorMessage"></p>
+            </div>
+
+            <!-- Result -->
+            <div class="result-state hidden" id="resultState">
+              <p class="result-text" id="resultText"></p>
+              <div class="result-meta">
+                <span class="result-meta__item" id="detectedLang"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats strip -->
+        <div class="stats-strip" id="statsStrip">
+          <div class="stat">
+            <span class="stat__label">Characters</span>
+            <span class="stat__value" id="statChars">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Words</span>
+            <span class="stat__value" id="statWords">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Language</span>
+            <span class="stat__value" id="statLang">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Confidence</span>
+            <span class="stat__value" id="statConf">—</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast" aria-live="polite"></div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>Built with Azure Cognitive Services · Translator v3.0</span>
+    <span class="footer__sep">·</span>
+    <span>MVP by LinguaFlow</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
